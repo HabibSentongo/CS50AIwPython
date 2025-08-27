@@ -91,13 +91,14 @@ def shortest_path(source, target):
 
     If no possible path, returns None.
     """
-
+    if source == target:
+        return []
     source_node = Node(source, None, None)
     path = None
     frontier = QueueFrontier()
     frontier.add(source_node)
 
-    while (frontier and not path):
+    while (frontier.frontier):
         current_node = frontier.remove()
         neighbors = neighbors_for_person(current_node.state)
 
@@ -113,7 +114,7 @@ def shortest_path(source, target):
                     neighbor_node = neighbor_node.parent
 
                 path.reverse()
-                break
+                return path
 
     return path
 
